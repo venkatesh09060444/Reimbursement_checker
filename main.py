@@ -1,46 +1,53 @@
-# COLLEGE LAB REIMBURSEMENT CHECKER
+print("======================================")
+print("   COLLEGE LAB REIMBURSEMENT CHECKER")
+print("======================================")
 
-submitted_claim_ids = []
+while True:
+    try:
+        n = int(input("Enter number of claims: "))
+        if n > 0:
+            break
+        print("Please enter a positive number.")
+    except ValueError:
+        print("Invalid input. Enter a whole number.")
 
-print("====================================")
-print(" COLLEGE LAB REIMBURSEMENT CHECKER")
-print("====================================")
+# Use a set for faster duplicate lookups
+processed_claim_ids = set()
 
-number_of_claims = int(input("Enter number of claims: "))
+for i in range(n):
+    print(f"\nEnter details for Claim {i + 1}")
 
-for i in range(number_of_claims):
+    claim_id = input("Enter Claim ID: ").strip().upper()
+    student_id = input("Enter Student ID: ").strip().upper()
 
-    print("\nEnter details for Claim", i + 1)
+    while True:
+        try:
+            amount = float(input("Enter Amount: "))
+            if amount > 0:
+                break
+            print("Amount must be greater than 0.")
+        except ValueError:
+            print("Invalid amount. Enter a numeric value.")
 
-    claim_id = input("Enter Claim ID:")
-    student_id = input("Enter Student ID:")
-    amount = float(input("Enter Amount:"))
-    receipt = input("Is receipt available? (yes/no):").strip().lower()
+    receipt = input("Is receipt available? (yes/no): ").strip().lower()
 
     print("\n----- CLAIM RESULT -----")
 
-    if claim_id in submitted_claim_ids:
-        print("Result: DUPLICATE CLAIM")
-
+    if claim_id in processed_claim_ids:
+        result = "DUPLICATE CLAIM"
+    elif receipt in ("yes", "y"):
+        result = "APPROVED"
+        processed_claim_ids.add(claim_id)
+    elif receipt in ("no", "n"):
+        result = "RETURN TO STUDENT"
     else:
-        submitted_claim_ids.append(claim_id)
+        result = "INVALID RECEIPT INPUT - REVIEW REQUIRED"
 
-        if amount <= 0:
-            print("Result: INVALID AMOUNT")
+    print(f"Result: {result}")
+    print(f"Claim ID: {claim_id}")
+    print(f"Student ID: {student_id}")
+    print(f"Amount: Rs. {amount:.2f}")
 
-        elif receipt == "no":
-            print("Result: RETURN TO STUDENT")
-
-        elif receipt == "yes":
-            print("Result: READY FOR REVIEW")
-
-        else:
-            print("Result: INVALID RECEIPT INPUT")
-
-    print("Claim ID:", claim_id)
-    print("Student ID:", student_id)
-    print("Amount: Rs.", amount)
-
-print("\n====================================")
-print("      CLAIM CHECKING COMPLETED")
-print("====================================")
+print("\n======================================")
+print("       CLAIM CHECKING COMPLETED")
+print("======================================")
